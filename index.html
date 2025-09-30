@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groceria - From Farm to Your Kitchen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS কোড এখানে শুরু */
+        :root {
+            --primary-color: #F96C5B;
+            --light-peach: #FEF3E8;
+            --bg-peach: #FADEC9;
+            --dark-text: #2E2E2E;
+            --light-text: #757575;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-peach);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: linear-gradient(180deg, var(--light-peach) 0%, #FFFFFF 70%);
+            border-radius: 25px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 25px 40px;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        /* ------ Header & Nav ------ */
+        header { margin-bottom: 30px; }
+        nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .logo { font-size: 24px; font-weight: 700; color: var(--dark-text); }
+        .search-bar { flex-grow: 1; text-align: center; }
+        .search-bar input { width: 100%; max-width: 400px; padding: 12px 20px; border: 1px solid #F0F0F0; border-radius: 20px; background-color: #FAFAFA; font-family: 'Poppins', sans-serif; font-size: 14px; }
+        .profile img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            cursor: pointer;
+            object-fit: cover;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* ------ Hero Section ------ */
+        .hero { display: flex; align-items: center; justify-content: space-between; margin-bottom: 50px; }
+        .hero-text { max-width: 45%; animation: slideInLeft 1s forwards; opacity: 0; }
+        .hero-text h1 { font-size: 54px; font-weight: 700; margin: 0 0 15px; line-height: 1.2; color: var(--dark-text); }
+        .hero-text p { color: var(--light-text); margin-bottom: 30px; font-size: 16px; }
+        .shop-now {
+            background-color: var(--primary-color); color: white; padding: 15px 35px; border: none;
+            border-radius: 25px; cursor: pointer; transition: all 0.3s; font-size: 16px; font-weight: 500;
+            box-shadow: 0 5px 15px rgba(249, 108, 91, 0.3);
+        }
+        .shop-now:hover { background-color: #E85A4A; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(249, 108, 91, 0.4); }
+        
+        .hero-image { position: relative; animation: slideInRight 1s forwards; opacity: 0; }
+        .hero-image > img { max-width: 400px; }
+       
+        /* ------ Product Grid ------ */
+        .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; }
+        .product-card {
+            background-color: #fff; border-radius: 20px; padding: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex; flex-direction: column; 
+            opacity: 0; animation: popIn 0.5s ease-out forwards;
+        }
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08); }
+        .product-card:nth-child(1) { animation-delay: 0.2s; } .product-card:nth-child(2) { animation-delay: 0.4s; }
+        .product-card:nth-child(3) { animation-delay: 0.6s; } .product-card:nth-child(4) { animation-delay: 0.8s; }
+
+        .product-image-container { border-radius: 15px; padding: 10px; margin-bottom: 20px; text-align: center; position: relative; }
+        .product-image-container img { width: 120px; height: 120px; object-fit: contain; transition: transform 0.4s; }
+        .product-card:hover .product-image-container img { transform: scale(1.1); }
+        .bg-carrot { background-color: #FFF1E6; } .bg-capsicum { background-color: #FDE9EB; }
+        .bg-greens { background-color: #EAFBE7; } .bg-radish { background-color: #F7E9FD; }
+        
+        .product-info h3 { font-size: 18px; margin: 0; color: var(--dark-text); }
+        .product-info p { color: #999; margin: 4px 0 15px; font-size: 14px; }
+        .product-footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+        .price { font-size: 20px; font-weight: 600; color: var(--dark-text); display: flex; align-items: center; gap: 8px; }
+        .original-price { font-size: 16px; color: #aaa; text-decoration: line-through; }
+
+        .product-actions { display: flex; align-items: center; gap: 8px; }
+        .see-details {
+            background-color: transparent; color: var(--primary-color); border: 1.5px solid var(--primary-color);
+            padding: 6px 14px; border-radius: 20px; cursor: pointer; font-size: 12px; font-weight: 500;
+            font-family: 'Poppins', sans-serif; transition: all 0.3s ease;
+        }
+        .see-details:hover { background-color: var(--primary-color); color: #fff; transform: scale(1.05); }
+
+        .add-to-cart { width: 35px; height: 35px; border-radius: 50%; border: 1.5px solid #E0E0E0; background-color: #fff; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #555; }
+        .add-to-cart:hover { background-color: var(--primary-color); border-color: var(--primary-color); color: #fff; transform: rotate(90deg); }
+
+        /* ------ Modal ------ */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.6); display: flex; justify-content: center; align-items: center;
+            z-index: 1000; opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-content {
+            background-color: #fff; border-radius: 20px; max-width: 500px; width: 90%;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; overflow: hidden;
+            opacity: 0;
+        }
+        .modal-overlay.active .modal-content { animation: fadeInScaleUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .modal-header-image { height: 200px; display: flex; justify-content: center; align-items: center; transition: background-color 0.4s ease; }
+        #modal-image { max-height: 160px; object-fit: contain; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.15)); opacity: 0; }
+        .modal-overlay.active #modal-image { animation: popInImage 0.6s ease-out 0.2s forwards; }
+        .modal-body { padding: 20px 30px 30px; opacity: 0; }
+        .modal-overlay.active .modal-body { animation: slideInUp 0.6s ease-out 0.3s forwards; }
+        .modal-close { position: absolute; top: 10px; right: 10px; background: none; border: none; font-size: 28px; cursor: pointer; color: rgba(0,0,0,0.4); z-index: 10; transition: color 0.3s, transform 0.3s; }
+        .modal-close:hover { color: var(--primary-color); transform: rotate(90deg); }
+        #modal-title { text-align: center; font-size: 26px; font-weight: 700; color: var(--dark-text); margin-top: 0; margin-bottom: 25px; }
+        .modal-section h4 { font-size: 18px; color: var(--primary-color); margin-bottom: 8px; border-left: 3px solid var(--primary-color); padding-left: 10px; }
+        .modal-section p { font-size: 15px; color: #555; line-height: 1.7; }
+
+        /* ------ Order Form Section ------ */
+        .order-section { margin-top: 60px; padding-top: 40px; opacity: 0; transform: translateY(50px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+        .order-section.visible { opacity: 1; transform: translateY(0); }
+        .order-section h2 { text-align: center; font-size: 36px; font-weight: 700; color: var(--dark-text); margin-bottom: 30px; }
+        .order-form-layout { max-width: 800px; margin: 0 auto; }
+        .order-form { display: grid; gap: 20px; }
+        
+        #selected-products-container { margin-bottom: 30px; }
+        .selected-product { display: flex; align-items: center; gap: 15px; background-color: #fafafa; padding: 10px; border-radius: 12px; border: 1px solid #eee; margin-bottom: 10px; }
+        .selected-product img { width: 60px; height: 60px; border-radius: 10px; object-fit: cover; }
+        .selected-product-info { flex-grow: 1; }
+        .selected-product-info h4 { margin: 0 0 5px; font-size: 16px; color: var(--dark-text); }
+        .selected-product-info p { margin: 0; font-size: 14px; color: var(--light-text); }
+        .selected-product-price { font-size: 16px; font-weight: 600; color: var(--dark-text); }
+
+        .form-group { display: flex; flex-direction: column; }
+        .form-group label { font-size: 16px; font-weight: 500; color: var(--dark-text); margin-bottom: 8px; }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; padding: 14px 18px; border: 1px solid #E0E0E0; border-radius: 12px;
+            font-size: 16px; font-family: 'Poppins', sans-serif; background-color: #FAFAFA;
+            transition: border-color 0.3s, box-shadow 0.3s; box-sizing: border-box;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 8px rgba(249, 108, 91, 0.2); }
+        
+        .total-price-container { text-align: right; margin-top: 20px; font-size: 22px; font-weight: 700; color: var(--dark-text); }
+        .order-button { background-color: var(--primary-color); color: white; padding: 16px 35px; border: none; border-radius: 25px; font-size: 18px; font-weight: 600; cursor: pointer; transition: all 0.3s; box-shadow: 0 5px 15px rgba(249, 108, 91, 0.3); margin-top: 10px; width: 100%; }
+        .order-button:hover { background-color: #E85A4A; transform: translateY(-5px); box-shadow: 0 8px 20px rgba(249, 108, 91, 0.4); }
+
+        /* ------ Confirmation Section ------ */
+        .confirmation-container {
+            max-width: 700px; margin: 40px auto; padding: 30px;
+            background-color: #fff; border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: left;
+            animation: fadeInScaleUp 0.8s ease-out;
+        }
+        .confirmation-container h2 { text-align: center; color: var(--primary-color); font-size: 28px; margin-bottom: 25px; }
+        .confirmation-details p { font-size: 16px; color: #555; margin: 10px 0; border-bottom: 1px solid #f0f0f0; padding-bottom: 10px; }
+        .confirmation-details p strong { color: var(--dark-text); }
+        .confirmation-products h3 { font-size: 20px; color: var(--dark-text); margin-top: 30px; margin-bottom: 15px; }
+        .ok-button { background-color: #28a745; color: white; padding: 14px 30px; border: none; border-radius: 25px; font-size: 18px; font-weight: 600; cursor: pointer; transition: all 0.3s; margin-top: 30px; display: block; width: 150px; margin-left: auto; margin-right: auto; }
+        .ok-button:hover { background-color: #218838; transform: translateY(-3px); }
+
+
+        /* ------ Animations ------ */
+        @keyframes slideInLeft { from { transform: translateX(-50px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes slideInRight { from { transform: translateX(50px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes popIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        @keyframes fadeInScaleUp { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+        @keyframes popInImage { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        @keyframes slideInUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        /* ------ Responsive Design ------ */
+        @media (max-width: 992px) {
+            .hero { flex-direction: column; text-align: center; }
+            .hero-text { max-width: 100%; margin-bottom: 40px; }
+            .hero-image > img { max-width: 320px; }
+        }
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .container { padding: 20px; }
+            nav { justify-content: space-between; align-items: center; }
+            .search-bar { order: 3; width: 100%; margin-top: 15px; }
+            .hero-text h1 { font-size: 40px; } .order-section h2 { font-size: 28px; }
+            .modal-content { padding: 0; } .modal-body { padding: 15px 20px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <nav>
+                <div class="logo">groceria.</div>
+                <div class="search-bar"><input type="text" id="search-input" placeholder="এখানে কাঙ্ক্ষিত পণ্য খুঁজুন..."></div>
+                <div class="profile"><img src="https://i.ibb.co/kVWmZ8tm/Eco-Salad-Bowl-Logo.jpg" alt="Profile Logo"></div>
+            </nav>
+        </header>
+
+        <main id="main-content">
+            <section class="hero">
+                <div class="hero-text">
+                    <h1>খামার থেকে সোজা আপনার রান্নাঘরে</h1>
+                    <p>তাজা এবং সেরা মানের গ্রোসারি আইটেম এখন আপনার দোরগোড়ায়, দ্রুত এবং নির্ভরযোগ্য ডেলিভারি।</p>
+                    <button class="shop-now" id="shop-now-btn">এখনি কিনুন</button>
+                </div>
+            </section>
+
+            <section class="products">
+                <!-- Product 1: Carrot -->
+                <div class="product-card" 
+                    data-title="টাটকা গাজর" 
+                    data-price="120"
+                    data-features="ভিটামিন A, K এবং ফাইবার সমৃদ্ধ। স্থানীয়ভাবে উৎপাদিত এবং ১০০% টাটকা।"
+                    data-benefits="চোখের দৃষ্টিশক্তি উন্নত করে, ত্বকের স্বাস্থ্য ভালো রাখে এবং শরীরের রোগ প্রতিরোধ ক্ষমতা বাড়াতে সাহায্য করে।"
+                    data-image-url="https://i.ibb.co/R4TXMyks/370bf842-9be8-464c-8821-5e637533aac3.jpg"
+                    data-bg-color="#FFF1E6">
+                    <div class="product-image-container bg-carrot">
+                        <img src="https://i.ibb.co/R4TXMyks/370bf842-9be8-464c-8821-5e637533aac3.jpg" alt="Carrot">
+                    </div>
+                    <div class="product-info"><h3>টাটকা গাজর</h3><p>স্থানীয়, ১ কেজি</p></div>
+                    <div class="product-footer">
+                        <div class="price"><span class="original-price">৳240</span>৳120</div>
+                        <div class="product-actions">
+                            <button class="see-details">বিস্তারিত</button>
+                            <button class="add-to-cart">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2: Capsicum -->
+                <div class="product-card"
+                    data-title="টাটকা ক্যাপসিকাম"
+                    data-price="250"
+                    data-features="উচ্চমাত্রার ভিটামিন C এবং অ্যান্টিঅক্সিডেন্ট যুক্ত। সালাদ বা রান্নার জন্য উপযুক্ত।"
+                    data-benefits="হজমশক্তি বাড়ায়, মেটাবলিজম বুস্ট করে এবং হার্টের স্বাস্থ্য সুরক্ষায় কাজ করে।"
+                    data-image-url="https://i.ibb.co/xqCy3cqY/Capsicum-rote-Samen-Rote-Paprika-Samen-Gem-se-Gart.jpg"
+                    data-bg-color="#FDE9EB">
+                    <div class="product-image-container bg-capsicum">
+                        <img src="https://i.ibb.co/xqCy3cqY/Capsicum-rote-Samen-Rote-Paprika-Samen-Gem-se-Gart.jpg" alt="Capsicum">
+                    </div>
+                    <div class="product-info"><h3>টাটকা ক্যাপসিকাম</h3><p>লাল (স্থানীয়), ১ কেজি</p></div>
+                    <div class="product-footer">
+                        <div class="price"><span class="original-price">৳500</span>৳250</div>
+                        <div class="product-actions">
+                            <button class="see-details">বিস্তারিত</button>
+                            <button class="add-to-cart">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3: Mustard Greens -->
+                <div class="product-card"
+                    data-title="সরিষা শাক"
+                    data-price="50"
+                    data-features="ক্যালসিয়াম, আয়রন এবং ফাইবার সমৃদ্ধ পাতাযুক্ত সবজি।"
+                    data-benefits="হাড় মজবুত করে, রক্তে কোলেস্টেরলের মাত্রা কমায় এবং শরীর ডিটক্সিফাই করতে সাহায্য করে।"
+                    data-image-url="https://i.ibb.co/nNyGHJsK/MUSTARD-Ggreens-SEEDS-Greenwave-1-4-Seeds.jpg"
+                    data-bg-color="#EAFBE7">
+                    <div class="product-image-container bg-greens">
+                        <img src="https://i.ibb.co/nNyGHJsK/MUSTARD-Ggreens-SEEDS-Greenwave-1-4-Seeds.jpg" alt="Mustard Greens">
+                    </div>
+                    <div class="product-info"><h3>সরিষা শাক</h3><p>সবুজ (স্থানীয়), ১ আঁটি</p></div>
+                    <div class="product-footer">
+                        <div class="price"><span class="original-price">৳100</span>৳50</div>
+                        <div class="product-actions">
+                            <button class="see-details">বিস্তারিত</button>
+                            <button class="add-to-cart">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4: Radish -->
+                <div class="product-card"
+                    data-title="টাটকা মূলা"
+                    data-price="70"
+                    data-features="পটাশিয়াম, ফলিক অ্যাসিড এবং অ্যান্টিঅক্সিডেন্টে ভরপুর।"
+                    data-benefits="লিভার ও পাকস্থলী পরিষ্কার রাখে, রক্তচাপ নিয়ন্ত্রণ করে এবং ওজন কমাতে সহায়ক।"
+                    data-image-url="https://i.ibb.co/n8Rn2HNT/fresh-radish-Stock-Illustration-Adobe-Stock.jpg"
+                    data-bg-color="#F7E9FD">
+                    <div class="product-image-container bg-radish">
+                        <img src="https://i.ibb.co/n8Rn2HNT/fresh-radish-Stock-Illustration-Adobe-Stock.jpg" alt="Radish">
+                    </div>
+                    <div class="product-info"><h3>টাটকা মূলা</h3><p>সাদা (স্থানীয়), ১ কেজি</p></div>
+                    <div class="product-footer">
+                        <div class="price"><span class="original-price">৳140</span>৳70</div>
+                        <div class="product-actions">
+                            <button class="see-details">বিস্তারিত</button>
+                            <button class="add-to-cart">+</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Order Section -->
+            <section class="order-section" id="order-section">
+                <h2>আপনার অর্ডারটি সম্পন্ন করুন</h2>
+                <div class="order-form-layout">
+                    <div id="selected-products-container">
+                        <!-- নির্বাচিত পণ্য এখানে যুক্ত হবে -->
+                    </div>
+                    <form class="order-form" id="order-form" action="#" method="post">
+                        <div class="form-group"><label for="name">আপনার নাম</label><input type="text" id="name" name="name" placeholder="এখানে আপনার পুরো নাম লিখুন" required></div>
+                        <div class="form-group"><label for="mobile">মোবাইল নাম্বার</label><input type="tel" id="mobile" name="mobile" placeholder="উদাহরণ: 01712345678" pattern="01[3-9]\d{8}" required></div>
+                        <div class="form-group"><label for="address">আপনার ঠিকানা</label><textarea id="address" name="address" rows="3" placeholder="আপনার সম্পূর্ণ ঠিকানা বিস্তারিত লিখুন" required></textarea></div>
+                        <div class="form-group"><label for="delivery">ডেলিভারি স্থান</label>
+                            <select id="delivery" name="delivery" required>
+                                <option value="50" selected>ঢাকার ভিতর (৳50)</option>
+                                <option value="100">ঢাকার বাহিরে (৳100)</option>
+                            </select>
+                        </div>
+                        <div class="total-price-container">মোট মূল্য: <span id="total-price">৳0</span></div>
+                        <button type="submit" class="order-button">অর্ডার কনফার্ম করুন</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal HTML -->
+    <div class="modal-overlay" id="product-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <div class="modal-header-image" id="modal-header"><img id="modal-image" src="" alt="Product Image"></div>
+            <div class="modal-body"><h2 id="modal-title"></h2><div class="modal-section"><h4>বৈশিষ্ট্য</h4><p id="modal-features"></p></div><div class="modal-section"><h4>উপকারিতা</h4><p id="modal-benefits"></p></div></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const orderSection = document.getElementById('order-section');
+            const shopNowBtn = document.getElementById('shop-now-btn');
+            const mainContent = document.getElementById('main-content');
+            const orderForm = document.getElementById('order-form');
+            const searchInput = document.getElementById('search-input');
+            const productCardsNodeList = document.querySelectorAll('.product-card');
+            
+            // Modal Elements
+            const modal = document.getElementById('product-modal');
+            const closeModalBtn = document.getElementById('modal-close');
+            const modalHeader = document.getElementById('modal-header');
+            const modalImage = document.getElementById('modal-image');
+            const modalTitle = document.getElementById('modal-title');
+            const modalFeatures = document.getElementById('modal-features');
+            const modalBenefits = document.getElementById('modal-benefits');
+            
+            // Cart and Price Elements
+            const selectedProductsContainer = document.getElementById('selected-products-container');
+            const deliverySelect = document.getElementById('delivery');
+            const totalPriceSpan = document.getElementById('total-price');
+
+            let cart = [];
+
+            // --- Shop Now Button Scroll ---
+            shopNowBtn.addEventListener('click', () => {
+                orderSection.scrollIntoView({ behavior: 'smooth' });
+            });
+
+            // --- Search Functionality ---
+            searchInput.addEventListener('keyup', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                productCardsNodeList.forEach(card => {
+                    const title = card.querySelector('h3').textContent.toLowerCase();
+                    if (title.includes(searchTerm)) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+
+            // --- Order Section Scroll Animation ---
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            observer.observe(orderSection);
+
+            // --- Product Modal Logic ---
+            function openModal(card) {
+                modalTitle.textContent = card.dataset.title;
+                modalFeatures.textContent = card.dataset.features;
+                modalBenefits.textContent = card.dataset.benefits;
+                modalImage.src = card.dataset.imageUrl;
+                modalImage.alt = card.dataset.title;
+                modalHeader.style.backgroundColor = card.dataset.bgColor;
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+            
+            // --- Cart Logic ---
+            function addToCart(card) {
+                const product = {
+                    id: card.dataset.title, // Simple ID based on title
+                    title: card.dataset.title,
+                    price: parseFloat(card.dataset.price),
+                    image: card.dataset.imageUrl,
+                    description: card.querySelector('.product-info p').textContent
+                };
+
+                // Prevent adding the same product multiple times
+                if (!cart.find(item => item.id === product.id)) {
+                    cart.push(product);
+                    renderCart();
+                    updateTotalPrice();
+                } else {
+                    alert('এই পণ্যটি ইতিমধ্যে আপনার অর্ডারে যোগ করা হয়েছে।');
+                }
+            }
+
+            function renderCart() {
+                selectedProductsContainer.innerHTML = '<h3>আপনার নির্বাচিত পণ্য</h3>';
+                if (cart.length === 0) {
+                    selectedProductsContainer.innerHTML = '<p>আপনি এখনো কোনো পণ্য নির্বাচন করেননি।</p>';
+                    return;
+                }
+                cart.forEach(item => {
+                    const productElement = document.createElement('div');
+                    productElement.className = 'selected-product';
+                    productElement.innerHTML = `
+                        <img src="${item.image}" alt="${item.title}">
+                        <div class="selected-product-info">
+                            <h4>${item.title}</h4>
+                            <p>${item.description}</p>
+                        </div>
+                        <div class="selected-product-price">৳${item.price}</div>
+                    `;
+                    selectedProductsContainer.appendChild(productElement);
+                });
+            }
+
+            function updateTotalPrice() {
+                const productsTotal = cart.reduce((sum, item) => sum + item.price, 0);
+                const deliveryFee = parseFloat(deliverySelect.value);
+                const finalTotal = productsTotal + deliveryFee;
+                totalPriceSpan.textContent = `৳${finalTotal}`;
+            }
+
+            // --- Event Listeners ---
+            productCardsNodeList.forEach(card => {
+                const seeDetailsBtn = card.querySelector('.see-details');
+                const addToCartBtn = card.querySelector('.add-to-cart');
+                
+                seeDetailsBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openModal(card);
+                });
+
+                addToCartBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    addToCart(card);
+                    orderSection.scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+            
+            deliverySelect.addEventListener('change', updateTotalPrice);
+            closeModalBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+            // --- Order Confirmation Logic ---
+            orderForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+                
+                if (cart.length === 0) {
+                    alert('দয়া করে প্রথমে অন্তত একটি পণ্য নির্বাচন করুন।');
+                    return;
+                }
+
+                const name = document.getElementById('name').value;
+                const mobile = document.getElementById('mobile').value;
+                const address = document.getElementById('address').value;
+                const total = totalPriceSpan.textContent;
+
+                let productsHtml = '';
+                cart.forEach(item => {
+                    productsHtml += `
+                        <div class="selected-product">
+                            <img src="${item.image}" alt="${item.title}">
+                            <div class="selected-product-info">
+                                <h4>${item.title}</h4>
+                            </div>
+                            <div class="selected-product-price">৳${item.price}</div>
+                        </div>
+                    `;
+                });
+
+                mainContent.innerHTML = `
+                    <div class="confirmation-container">
+                        <h2>আপনার অর্ডারটি সফলভাবে সম্পন্ন হয়েছে!</h2>
+                        <div class="confirmation-details">
+                            <p><strong>নাম:</strong> ${name}</p>
+                            <p><strong>মোবাইল:</strong> ${mobile}</p>
+                            <p><strong>ঠিকানা:</strong> ${address}</p>
+                        </div>
+                        <div class="confirmation-products">
+                            <h3>অর্ডার বিবরণ</h3>
+                            ${productsHtml}
+                        </div>
+                         <div class="total-price-container" style="text-align:center; margin-top:20px;">
+                            <strong>সর্বমোট মূল্য: ${total}</strong>
+                        </div>
+                        <button class="ok-button" onclick="location.reload()">OK</button>
+                    </div>
+                `;
+            });
+            
+            // Initial call to render and update
+            renderCart();
+            updateTotalPrice();
+        });
+    </script>
+</body>
+</html>
